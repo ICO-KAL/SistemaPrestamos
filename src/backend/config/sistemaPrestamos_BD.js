@@ -1,17 +1,17 @@
-const mongo = require('mongoose')
-const url = 'la url de la base de datos que quieres usar';
+import { MongoClient } from 'mongodb';
+const url = 'mongodb://localhost:27017'; // aca pones el servidor de la base de datos   
+const db = ''; // el servidor de base de datos
 
-async function connectionData(){
-    try{
-        const connection = await mongo.connect(url);
-        console.log('conexion de la base de datos esta completada');
-        console.log(`Servidor: ${connection.connection.host}`)
-        console.log(`Base de datos ${connection.connection.name}`)
+async function connect() {
+    try {
+        const client = await MongoClient.connect(url);
+        const database = client.db(db);
+        console.log('Conexión exitosa a la base de datos');
+        return database;
     }
-    catch(err){
-        console.log(err);
-        throw new Error('Error de conexion');
+    catch (error) {
+        console.error('Error al conectar a la base de datos:', error);
     }
 }
+export default connect;
 
-export default connectionDatac;
